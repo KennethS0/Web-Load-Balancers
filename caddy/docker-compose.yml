@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+
+  # Load Balancer
+  caddy:
+    image: caddy:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+    depends_on:
+      - node-app
+      - python-app
+
+  # Applications
+  node-app:
+    build: ../node_app
+    expose:
+      - "3000"
+    environment:
+      - NODE_ENV=production
+
+  python-app:
+    build: ../python_app
+    expose: 
+      - "3000"
+    environment:
+      - FLASK_ENV=production

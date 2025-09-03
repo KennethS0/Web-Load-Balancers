@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+
+  # Load Balancer
+  apache:
+    image: httpd:2.4-alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./httpd.conf:/usr/local/apache2/conf/httpd.conf
+    depends_on:
+      - node-app
+      - python-app
+
+  # Applications
+  node-app:
+    build: ../node_app
+    expose:
+      - "3000"
+    environment:
+      - NODE_ENV=production
+
+  python-app:
+    build: ../python_app
+    expose: 
+      - "3000"
+    environment:
+      - FLASK_ENV=production

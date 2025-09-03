@@ -1,0 +1,10 @@
+:80 {
+    handle {
+        # Load Balancing
+        reverse_proxy {
+            to node-app:3000 python-app:3000
+
+            lb_policy round_robin
+        }
+    }
+}
